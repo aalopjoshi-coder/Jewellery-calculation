@@ -873,14 +873,13 @@ function renderHistory(){
     body.appendChild(group);
   });
 
-    body.querySelectorAll('.entry-delete').forEach(btn=>{
+      body.querySelectorAll('.entry-delete').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const id = btn.dataset.id;
-      showConfirm('Delete this saved calculation?', function(){
-        const updated = loadHistory().filter(item => item.id !== id);
-        saveHistory(updated);
-        renderHistory();
-      });
+      const updated = loadHistory().filter(item => item.id !== id);
+      saveHistory(updated);
+      renderHistory();
+      showToast('Entry deleted.');
     });
   });
 
