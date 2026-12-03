@@ -752,7 +752,7 @@ document.getElementById('btnSave').addEventListener('click', ()=>{
   const list = loadHistory();
   list.push(record);
   saveHistory(list);
-  alert('Calculation saved to history.');
+  showToast('Calculation saved to history.');
 });
 
 /* ---------------- History view ---------------- */
